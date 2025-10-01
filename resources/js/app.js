@@ -18,6 +18,13 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 
 import Login from './components/login'
 import WelcomeP from './components/welcomep'
+import DashboardShell from './components/DashboardShell'
+import DashboardOverview from './components/DashboardOverview'
+import Faculty from './components/Faculty'
+import Student from './components/Student'
+import Report from './components/Report'
+import Settings from './components/Settings'
+import Profile from './components/Profile'
 
 function App() {
     return (
@@ -25,6 +32,14 @@ function App() {
             <Routes>
                 <Route path="/" element={<WelcomeP />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/dashboard" element={<DashboardShell />}>
+                    <Route index element={<DashboardOverview />} />
+                    <Route path="faculty" element={<Faculty />} />
+                    <Route path="student" element={<Student />} />
+                    <Route path="report" element={<Report />} />
+                    <Route path="settings" element={<Settings />} />
+                    <Route path="profile" element={<Profile />} />
+                </Route>
             </Routes>
         </Router>
     )
